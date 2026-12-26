@@ -1,0 +1,4 @@
+sim:
+  dt: ${sim_dt}
+  decimation: ${decimation}
+  device: "cuda:0"

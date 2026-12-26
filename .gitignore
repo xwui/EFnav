@@ -1,0 +1,16 @@
+__pycache__/
+*.py[cod]
+*.pt
+*.pth
+*.ckpt
+/ckpts/
+/wandb/
+/outputs/
+/checkpoints/
+/curriculum_runs/
+/third_party/isaac-sim-event-camera-plugin/
+.env
+.venv/
+*.log
+.idea/
+.DS_Store

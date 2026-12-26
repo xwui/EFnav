@@ -1,0 +1,104 @@
+sensor:
+  obstacle_distance_cap: 4.0
+
+limits:
+  vx_max: 2.5
+  vy_max: 1.0
+  yaw_rate_max: 1.5
+
+event:
+  enabled: true
+  backend: "evis_official"
+  temporal_mode: "render_50"
+  source: "hdr"
+  schema_version: 3
+  upstream:
+    repository: "https://github.com/spikelab-jhu/isaac-sim-event-camera-plugin.git"
+    commit: "7b53a02bc368267039f6a74f969eb6e72d4eadc0"
+    require_install: true
+
+  camera_name: "front_event_camera"
+  horizontal_fov_deg: 90.0
+  position_m: [0.4, 0.0, 0.25]
+  quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+  native_height: 260
+  native_width: 346
+  capture_hz: 50
+  update_period: 0.02
+  threshold: 0.15
+
+  observation:
+    channels: 2
+    height: 120
+    width: 160
+    downsample: "scatter_sum"
+    normalization: "fixed_log1p"
+    count_clip_on: 9.0
+    count_clip_off: 9.0
+
+  processor:
+    expected_window_us: 20000
+    # The first render initializes the event reference.
+    post_reset_quarantine_packets: 0
+
+  noise:
+    profile: "render50_stress"
+    seed: ${seed}
+    sigma_threshold: 0.04
+    on_off_ratio: 1.0
+    refractory_s: 0.0
+    leak_rate_hz: 1.00
+    shot_rate_hz: 4.00
+    hot_pixel_frac: 0.0
+    hot_pixel_rate_hz: 0.0
+    intensity_scale: 1.0
+    min_threshold: 0.02
+    cutoff_hz: 0.0
+    bandwidth_floor: 0.02
+
+rgb:
+  camera_name: "front_rgb_camera"
+  horizontal_fov_deg: 90.0
+  position_m: [0.4, 0.0, 0.20]
+  quaternion_wxyz: [1.0, 0.0, 0.0, 0.0]
+  native_height: 120
+  native_width: 160
+  observation_height: 120
+  observation_width: 160
+  capture_hz: 10
+
+  # RGB gain leaves the HDR event source unchanged.
+  light_augmentation:
+    enabled: true
+    profile: none
+    profiles:
+      none:
+        normal_prob: 1.0
+        dark_prob: 0.0
+        bright_prob: 0.0
+        dark_gain_range: [1.0, 1.0]
+        bright_gain_range: [1.0, 1.0]
+      tiny:
+        normal_prob: 0.90
+        dark_prob: 0.05
+        bright_prob: 0.05
+        dark_gain_range: [0.75, 0.95]
+        bright_gain_range: [1.05, 1.25]
+      mild:
+        normal_prob: 0.75
+        dark_prob: 0.125
+        bright_prob: 0.125
+        dark_gain_range: [0.55, 0.85]
+        bright_gain_range: [1.15, 1.45]
+      medium:
+        normal_prob: 0.60
+        dark_prob: 0.20
+        bright_prob: 0.20
+        dark_gain_range: [0.35, 0.65]
+        bright_gain_range: [1.35, 2.00]
+      strong:
+        normal_prob: 0.60
+        dark_prob: 0.20
+        bright_prob: 0.20
+        dark_gain_range: [0.15, 0.45]
+        bright_gain_range: [1.60, 2.50]

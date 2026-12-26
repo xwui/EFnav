@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/spikelab-jhu/isaac-sim-event-camera-plugin.git",
+  "commit": "7b53a02bc368267039f6a74f969eb6e72d4eadc0",
+  "package": "dvs_gen",
+  "package_version": "0.1.0",
+  "required_api": {
+    "camera": "DVSCamera",
+    "processor": "BatchedMultiCamProcessor",
+    "noise_config": "DVSNoiseCfg",
+    "noise_model": "DVSNoiseModel",
+    "recorder": "GeneralDVSRecorder"
+  }
+}
